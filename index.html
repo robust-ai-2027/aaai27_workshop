@@ -109,12 +109,24 @@
     }
     @media (min-width: 992px) {
       .speakers-group {
-        gap: 32px 16px;
+        gap: 32px 12px;
       }
       .speakers-group .profile-wrap {
         min-width: 0;
-        flex: 0 0 calc(25% - 13px);
-        max-width: calc(25% - 13px);
+        flex: 0 0 calc(25% - 10px);
+        max-width: calc(25% - 10px);
+      }
+      .speakers-group .profile-wrap:nth-child(-n+5) {
+        flex: 0 0 calc(20% - 10px);
+        max-width: calc(20% - 10px);
+      }
+      .speakers-group .profile-wrap .name {
+        font-size: 0.96rem;
+      }
+    }
+    @media (min-width: 1200px) {
+      .speakers-group .profile-wrap .name {
+        font-size: 1.05rem;
       }
     }
     .profile-wrap img, .profile-wrap .avatar-placeholder {
