@@ -260,34 +260,53 @@
     .notice-card-body a:hover {
       color: #0056b3;
     }
-    /* Related literature list */
-    .reading-list {
+    .notice-card-divider {
+      border: 0;
+      border-top: 1px solid #e9ecef;
+      margin: 22px 0 18px;
+    }
+    .notice-card-subheading {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #212529;
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    /* Related literature list inside notice card */
+    .notice-card-body ul.reading-list {
       list-style: none;
       padding: 0;
-      margin: 16px 0 0 0;
+      margin: 12px 0 0 0;
     }
-    .reading-list li {
-      padding: 12px 16px;
-      margin-bottom: 10px;
+    .notice-card-body ul.reading-list li {
+      padding: 10px 14px;
+      margin-bottom: 8px;
       background: #f8f9fa;
       border-left: 3px solid #007bff;
       border-radius: 0 6px 6px 0;
       font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     }
-    .reading-list .paper-title {
+    .notice-card-body ul.reading-list li:last-child {
+      margin-bottom: 0;
+    }
+    .notice-card-body ul.reading-list a.paper-title {
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       color: #212529;
       text-decoration: none;
     }
-    .reading-list .paper-title:hover {
+    .notice-card-body ul.reading-list a.paper-title:hover {
       color: #007bff;
       text-decoration: underline;
     }
-    .reading-list .paper-meta {
-      font-size: 0.88rem;
+    .notice-card-body ul.reading-list .paper-meta {
+      font-size: 0.85rem;
       color: #6c757d;
-      margin: 4px 0 0 0;
+      margin: 3px 0 0 0;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -367,6 +386,35 @@
               <li>We encourage you to address the reviewers' comments and incorporate appropriate revisions.</li>
             </ul>
             <p>Please upload your camera-ready PDF through the same <a href="https://openreview.net/group?id=AAAI.org/2027/Workshop/MultiRobust" target="_blank">OpenReview submission page</a>. The camera-ready submission option is now available on OpenReview.</p>
+            <hr class="notice-card-divider">
+            <h4 id="readings" class="notice-card-subheading"><i class="fas fa-book-open" style="color: #007bff;"></i>Related Literature</h4>
+            <p style="font-size: 0.92rem; color: #555; margin-bottom: 10px;">For additional background on the workshop's core themes, readers may find the following related works helpful:</p>
+            <ul class="reading-list">
+              <li>
+                <a class="paper-title" href="https://arxiv.org/abs/2610.02996" target="_blank">Evolutionary Computation for Trustworthy AI: From Attacks and Defenses to Self-Evolving Era</a>
+                <p class="paper-meta">Junhao Dong, Chenkai Wang, Xuanhui Lin, Mingrong Gong, Siyu Wang, Yuqing Wen, Jiao Liu, Catherine Huang, Gary G. Yen, Xin Yao, and Yew-Soon Ong &middot; <em>arXiv:2610.02996</em>, 2026</p>
+              </li>
+              <li>
+                <a class="paper-title" href="https://arxiv.org/abs/2608.02137" target="_blank">Two Sides of the Same Coin: Co-Evolving Search for Cross-Task Attacks on Vision-Language Models</a>
+                <p class="paper-meta">Xuanhui Lin, Junhao Dong, Mingrong Gong, Yucheng Chen, Xinghua Qu, and Yew-Soon Ong &middot; <em>arXiv:2608.02137</em>, 2026</p>
+              </li>
+              <li>
+                <a class="paper-title" href="https://openaccess.thecvf.com/content/ICCV2025/html/Dong_Confound_from_All_Sides_Distill_with_Resilience_ICCV_2025_paper.html" target="_blank">Confound from All Sides, Distill with Resilience: Multi-Objective Adversarial Paths to Zero-Shot Robustness</a>
+                <p class="paper-meta">Junhao Dong, Jiao Liu, Xinghua Qu, and Yew-Soon Ong &middot; <em>ICCV</em>, 2025</p>
+              </li>
+              <li>
+                <a class="paper-title" href="https://aclanthology.org/2025.acl-long.1400/" target="_blank">LLMs Trust Humans More, That's a Problem! Unveiling and Mitigating the Authority Bias in Retrieval-Augmented Generation</a>
+                <p class="paper-meta">Yuxuan Li, Xinwei Guo, Jiashi Gao, Guanhua Chen, Xiangyu Zhao, Jiaxin Zhang, Quanying Liu, Haiyan Wu, Xin Yao, and Xuetao Wei &middot; <em>ACL</em>, 2025</p>
+              </li>
+              <li>
+                <a class="paper-title" href="https://arxiv.org/abs/1804.06872" target="_blank">Co-teaching: Robust Training of Deep Neural Networks with Extremely Noisy Labels</a>
+                <p class="paper-meta">Bo Han, Quanming Yao, Xingrui Yu, Gang Niu, Miao Xu, Weihua Hu, Ivor Tsang, and Masashi Sugiyama &middot; <em>NeurIPS</em>, 2018</p>
+              </li>
+              <li>
+                <a class="paper-title" href="https://doi.org/10.1109/TEVC.2015.2458037" target="_blank">Multifactorial Evolution: Toward Evolutionary Multitasking</a>
+                <p class="paper-meta">Abhishek Gupta, Yew-Soon Ong, and Liang Feng &middot; <em>IEEE Transactions on Evolutionary Computation</em>, 2016</p>
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -376,36 +424,6 @@
         <p>Trustworthy AI is inherently multi-dimensional. Modern AI systems must remain accurate and useful while also being robust to adversarial perturbations and distribution shift, safe, fair, privacy-preserving, transparent, reliable, and efficient. These requirements often interact or conflict, and a single scalar score can obscure the trade-offs that matter for training, evaluation, and deployment.</p>
         <p>The workshop connects multi-objective optimization (MOO), evolutionary computation, multitask learning, and robust and trustworthy AI. We will explore how Pareto-aware optimization, hard constraints, preference elicitation, and knowledge transfer across tasks can address competing trustworthiness requirements in foundation models, reinforcement learning, and autonomous systems.</p>
         <p>With a central focus on multi-objective and multi-task optimization, we welcome theory, algorithms, applications, and evaluations, including related work that motivates new optimization formulations. Contributions from early-career researchers and across disciplines are particularly encouraged.</p>
-
-        <!-- Related Literature Section -->
-        <h2 id="readings" class="section-heading"><i class="fas fa-book-open text-primary mr-2" style="color: #007bff; margin-right: 12px;"></i>Related Literature</h2>
-        <p>Below is a curated list of background readings spanning the core themes of this workshop—including evolutionary multitasking, multi-objective optimization for robustness, learning with noisy labels, and trustworthy foundation models.</p>
-        <ul class="reading-list">
-          <li>
-            <a class="paper-title" href="https://arxiv.org/abs/2610.02996" target="_blank">Evolutionary Computation for Trustworthy AI: From Attacks and Defenses to Self-Evolving Era</a>
-            <p class="paper-meta">Junhao Dong, Chenkai Wang, Xuanhui Lin, Mingrong Gong, Siyu Wang, Yuqing Wen, Jiao Liu, Catherine Huang, Gary G. Yen, Xin Yao, and Yew-Soon Ong &middot; <em>arXiv:2610.02996</em>, 2026</p>
-          </li>
-          <li>
-            <a class="paper-title" href="https://arxiv.org/abs/2608.02137" target="_blank">Two Sides of the Same Coin: Co-Evolving Search for Cross-Task Attacks on Vision-Language Models</a>
-            <p class="paper-meta">Xuanhui Lin, Junhao Dong, Mingrong Gong, Yucheng Chen, Xinghua Qu, and Yew-Soon Ong &middot; <em>arXiv:2608.02137</em>, 2026</p>
-          </li>
-          <li>
-            <a class="paper-title" href="https://openaccess.thecvf.com/content/ICCV2025/html/Dong_Confound_from_All_Sides_Distill_with_Resilience_ICCV_2025_paper.html" target="_blank">Confound from All Sides, Distill with Resilience: Multi-Objective Adversarial Paths to Zero-Shot Robustness</a>
-            <p class="paper-meta">Junhao Dong, Jiao Liu, Xinghua Qu, and Yew-Soon Ong &middot; <em>ICCV</em>, 2025</p>
-          </li>
-          <li>
-            <a class="paper-title" href="https://aclanthology.org/2025.acl-long.1400/" target="_blank">LLMs Trust Humans More, That's a Problem! Unveiling and Mitigating the Authority Bias in Retrieval-Augmented Generation</a>
-            <p class="paper-meta">Yuxuan Li, Xinwei Guo, Jiashi Gao, Guanhua Chen, Xiangyu Zhao, Jiaxin Zhang, Quanying Liu, Haiyan Wu, Xin Yao, and Xuetao Wei &middot; <em>ACL</em>, 2025</p>
-          </li>
-          <li>
-            <a class="paper-title" href="https://arxiv.org/abs/1804.06872" target="_blank">Co-teaching: Robust Training of Deep Neural Networks with Extremely Noisy Labels</a>
-            <p class="paper-meta">Bo Han, Quanming Yao, Xingrui Yu, Gang Niu, Miao Xu, Weihua Hu, Ivor Tsang, and Masashi Sugiyama &middot; <em>NeurIPS</em>, 2018</p>
-          </li>
-          <li>
-            <a class="paper-title" href="https://doi.org/10.1109/TEVC.2015.2458037" target="_blank">Multifactorial Evolution: Toward Evolutionary Multitasking</a>
-            <p class="paper-meta">Abhishek Gupta, Yew-Soon Ong, and Liang Feng &middot; <em>IEEE Transactions on Evolutionary Computation</em>, 2016</p>
-          </li>
-        </ul>
 
         <!-- Important Dates Section -->
         <h2 id="dates" class="section-heading"><i class="far fa-calendar-alt text-primary mr-2" style="color: #007bff; margin-right: 12px;"></i>Important Dates</h2>
